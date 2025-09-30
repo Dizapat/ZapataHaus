@@ -1,0 +1,126 @@
+﻿@model IEnumerable<ConstructoraWeb.Models.Empleado>
+
+@{
+    ViewData["Title"] = "Empleados";
+}
+
+<div class="container">
+    <h1>Empleados</h1>
+
+    <p>
+        <a asp-action="Create" class="btn btn-add">Crear Nuevo</a>
+    </p>
+
+    <table class="modern-table">
+        <thead>
+            <tr>
+                <th>Cargo</th>
+                <th>Teléfono</th>
+                <th>Email</th>
+                <th>Fecha de Ingreso</th>
+                <th>Usuario</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model) {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Cargo)</td>
+                <td>@Html.DisplayFor(modelItem => item.Telefono)</td>
+                <td>@Html.DisplayFor(modelItem => item.Email)</td>
+                <td>@Html.DisplayFor(modelItem => item.FechaIngreso)</td>
+                <td>@Html.DisplayFor(modelItem => item.Usuario.Id)</td>
+                <td class="acciones">
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-edit">Editar</a>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-details">Detalles</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-delete">Borrar</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f5f6fa;
+    }
+
+    .container {
+        max-width: 1200px;
+        position: relative;
+        top: -200px;
+        margin: 40px auto;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 28px;
+        margin-bottom: 20px;
+        color: #2c3e50;
+    }
+
+    .modern-table {
+        width: 100%;
+        border-collapse: collapse;
+        overflow: hidden;
+        border-radius: 10px;
+    }
+
+    .modern-table thead {
+        background: #000000;
+        color: white;
+    }
+
+    .modern-table th, 
+    .modern-table td {
+        padding: 12px 16px;
+        text-align: left;
+    }
+
+    .modern-table tbody tr {
+        border-bottom: 1px solid #ddd;
+        transition: background 0.2s ease;
+    }
+
+ 
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 14px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        color: white;
+    }
+
+    .btn-add {
+        background: #27ae60;
+    }
+    .btn-add:hover { background: #2ecc71; }
+
+    .btn-edit {
+        background: #2980b9;
+    }
+    .btn-edit:hover { background: #3498db; }
+
+    .btn-details {
+        background: #8e44ad;
+    }
+    .btn-details:hover { background: #9b59b6; }
+
+    .btn-delete {
+        background: #c0392b;
+    }
+    .btn-delete:hover { background: #e74c3c; }
+
+    .acciones {
+        display: flex;
+        gap: 8px;
+    }
+</style>

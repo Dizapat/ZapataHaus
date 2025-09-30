@@ -1,0 +1,124 @@
+﻿@model IEnumerable<ConstructoraWeb.Models.ProyectosVendido>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Proyectos Vendidos</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-add">Crear Nuevo</a>
+</p>
+<table class="tabla">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.NombreProyecto)</th>
+            <th>@Html.DisplayNameFor(model => model.Precio)</th>
+            <th>@Html.DisplayNameFor(model => model.Ubicacion)</th>
+            <th>@Html.DisplayNameFor(model => model.NombreCliente)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.NombreProyecto)</td>
+            <td>@Html.DisplayFor(modelItem => item.Precio)</td>
+            <td>@Html.DisplayFor(modelItem => item.Ubicacion)</td>
+            <td>@Html.DisplayFor(modelItem => item.NombreCliente)</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-edit">Editar</a>
+                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-details">Detalles</a>
+                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-delete">Borrar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f5f6fa;
+    }
+
+    .container {
+        width: 100%;
+        position: relative;
+        top: -300px;
+        right: 20px;
+        margin: 40px auto;
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 28px;
+        margin-bottom: 20px;
+        color: #2c3e50;
+    }
+
+    .tabla {
+        width: 100%;
+        border-collapse: collapse;
+        overflow: hidden;
+        border-radius: 10px;
+    }
+
+    .tabla thead {
+        background: #000000;
+        color: white;
+    }
+
+    .tabla th, 
+    .tabla td {
+        padding: 12px 16px;
+        text-align: left;
+    }
+
+    .tabla tbody tr {
+        border-bottom: 1px solid #ddd;
+        transition: background 0.2s ease;
+    }
+
+    .tabla tbody tr:hover {
+        background: #f0f0f0;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 14px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        color: white;
+    }
+
+    .btn-add {
+        background: #27ae60;
+    }
+    .btn-add:hover { background: #2ecc71; }
+
+    .btn-edit {
+        background: #2980b9;
+    }
+    .btn-edit:hover { background: #3498db; }
+
+    .btn-details {
+        background: #8e44ad;
+    }
+    .btn-details:hover { background: #9b59b6; }
+
+    .btn-delete {
+        background: #c0392b;
+    }
+    .btn-delete:hover { background: #e74c3c; }
+
+    .acciones {
+        display: flex;
+        gap: 8px;
+    }
+</style>

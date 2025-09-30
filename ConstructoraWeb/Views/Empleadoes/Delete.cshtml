@@ -1,0 +1,152 @@
+﻿@model ConstructoraWeb.Models.Empleado
+
+@{
+    ViewData["Title"] = "Eliminar Empleado";
+}
+
+<div class="todo">
+    <h1>Eliminar Empleado</h1>
+
+    <h3>¿Estás seguro de que deseas eliminar este empleado?</h3>
+
+    <div class="contenedor-eliminar">
+        <h4>Información del Empleado</h4>
+        <hr />
+        <dl class="fila-detalle">
+            <dt class="etiqueta-detalle">
+                @Html.DisplayNameFor(model => model.Cargo)
+            </dt>
+            <dd class="valor-detalle">
+                @Html.DisplayFor(model => model.Cargo)
+            </dd>
+
+            <dt class="etiqueta-detalle">
+                @Html.DisplayNameFor(model => model.Telefono)
+            </dt>
+            <dd class="valor-detalle">
+                @Html.DisplayFor(model => model.Telefono)
+            </dd>
+
+            <dt class="etiqueta-detalle">
+                @Html.DisplayNameFor(model => model.Email)
+            </dt>
+            <dd class="valor-detalle">
+                @Html.DisplayFor(model => model.Email)
+            </dd>
+
+            <dt class="etiqueta-detalle">
+                @Html.DisplayNameFor(model => model.FechaIngreso)
+            </dt>
+            <dd class="valor-detalle">
+                @Html.DisplayFor(model => model.FechaIngreso)
+            </dd>
+
+            <dt class="etiqueta-detalle">
+                @Html.DisplayNameFor(model => model.Usuario)
+            </dt>
+            <dd class="valor-detalle">
+                @Html.DisplayFor(model => model.Usuario.Id)
+            </dd>
+        </dl>
+
+        <form asp-action="Delete" class="formulario-eliminar">
+            <input type="hidden" asp-for="Id" />
+            <input type="submit" value="Eliminar" class="boton-eliminar" />
+            <a asp-action="Index" class="boton-volver">Volver a la Lista</a>
+        </form>
+    </div>
+</div>
+
+<style>
+    .todo{
+        position: relative;
+        top: -300px;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f5f6fa;
+        color: #2c3e50;
+    }
+
+    h1 {
+        font-size: 28px;
+        margin-bottom: 15px;
+    }
+
+    h3 {
+        font-size: 18px;
+        color: #c0392b;
+        margin-bottom: 20px;
+    }
+
+    h4 {
+        font-size: 20px;
+        margin-bottom: 10px;
+        color: #34495e;
+    }
+
+    hr {
+        border: none;
+        border-top: 1px solid #ddd;
+        margin: 15px 0 25px 0;
+    }
+
+    .contenedor-eliminar {
+        background: #fff;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        max-width: 600px;
+        margin: 20px auto;
+    }
+
+    .fila-detalle {
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        row-gap: 12px;
+        column-gap: 20px;
+    }
+
+    .etiqueta-detalle {
+        font-weight: 600;
+        color: #34495e;
+    }
+
+    .valor-detalle {
+        color: #2c3e50;
+    }
+
+    .formulario-eliminar {
+        margin-top: 20px;
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .boton-eliminar, .boton-volver {
+        padding: 8px 18px;
+        border-radius: 6px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        color: white;
+    }
+
+    .boton-eliminar {
+        background-color: #c0392b;
+        border: none;
+        cursor: pointer;
+    }
+    .boton-eliminar:hover {
+        background-color: #e74c3c;
+    }
+
+    .boton-volver {
+        background-color: #27ae60;
+    }
+    .boton-volver:hover {
+        background-color: #2ecc71;
+    }
+</style>

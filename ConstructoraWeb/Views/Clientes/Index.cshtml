@@ -1,0 +1,124 @@
+﻿@model IEnumerable<ConstructoraWeb.Models.Cliente>
+
+@{
+    ViewData["Title"] = "Clientes";
+}
+
+<div class="contenedor">
+    <h1>Clientes</h1>
+
+    <p>
+        <a asp-action="Create" class="boton boton-agregar">Crear Nuevo</a>
+    </p>
+
+    <table class="tabla">
+        <thead>
+            <tr>
+                <th>Nombre Cliente</th>
+                <th>Teléfono</th>
+                <th>Email</th>
+                <th>Dirección</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model) {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.NombreCliente)</td>
+                <td>@Html.DisplayFor(modelItem => item.Telefono)</td>
+                <td>@Html.DisplayFor(modelItem => item.Email)</td>
+                <td>@Html.DisplayFor(modelItem => item.Direccion)</td>
+                <td class="acciones">
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="boton boton-editar">Editar</a>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="boton boton-detalles">Detalles</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="boton boton-borrar">Borrar</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f5f6fa;
+    }
+
+    .contenedor {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 20px;
+        position: relative;
+        top: -350px;
+
+    }
+
+    h1 {
+        font-size: 28px;
+        margin-bottom: 20px;
+        color: #2c3e50;
+    }
+
+    .tabla {
+        width: 100%;
+        border-collapse: collapse;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .tabla thead {
+        background: #000;
+        color: #fff;
+    }
+
+    .tabla th, .tabla td {
+        padding: 12px 16px;
+        text-align: left;
+    }
+
+    .tabla tbody tr {
+        border-bottom: 1px solid #ddd;
+        transition: background 0.2s ease;
+    }
+
+ 
+
+    .boton {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 14px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        color: white;
+    }
+
+    .boton-agregar {
+        background: #27ae60;
+    }
+    .boton-agregar:hover { background: #2ecc71; }
+
+    .boton-editar {
+        background: #2980b9;
+    }
+    .boton-editar:hover { background: #3498db; }
+
+    .boton-detalles {
+        background: #8e44ad;
+    }
+    .boton-detalles:hover { background: #9b59b6; }
+
+    .boton-borrar {
+        background: #c0392b;
+    }
+    .boton-borrar:hover { background: #e74c3c; }
+
+    .acciones {
+        display: flex;
+        gap: 8px;
+    }
+</style>

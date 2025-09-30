@@ -1,0 +1,129 @@
+﻿@model IEnumerable<ConstructoraWeb.Models.ProyectosEnCurso>
+
+@{
+    ViewData["Title"] = "Proyectos en Curso";
+}
+
+<div class="contenedor">
+    <h1>Proyectos en Curso</h1>
+
+    <!-- Botón para crear un nuevo proyecto -->
+    <p>
+        <a asp-action="Create" class="btn btn-agregar">
+            <i class="fa fa-plus"></i> Crear Nuevo
+        </a>
+    </p>
+
+    <!-- Tabla con estilos modernos -->
+    <table class="tabla-estilo">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.Nombre)</th>
+                <th>@Html.DisplayNameFor(model => model.Descripcion)</th>
+                <th>@Html.DisplayNameFor(model => model.FechaInicio)</th>
+                <th>@Html.DisplayNameFor(model => model.Responsable)</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model) {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Nombre)</td>
+                <td>@Html.DisplayFor(modelItem => item.Descripcion)</td>
+                <td>@Html.DisplayFor(modelItem => item.FechaInicio)</td>
+                <td>@Html.DisplayFor(modelItem => item.Responsable)</td>
+                <td class="col-acciones">
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-editar">
+                        <i class="fa fa-pen"></i> Editar
+                    </a>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-detalles">
+                        <i class="fa fa-eye"></i> Detalles
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-eliminar">
+                        <i class="fa fa-trash"></i> Eliminar
+                    </a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f5f6fa;
+    }
+
+    .contenedor {
+        max-width: 100%;
+        margin: 40px auto;
+        padding: 20px;
+        position: relative;
+        top: -350px;
+    }
+
+    h1 {
+        font-size: 28px;
+        margin-bottom: 20px;
+        color: #000000;
+    }
+
+    .tabla-estilo {
+        width: 100%;
+        border-collapse: collapse;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .tabla-estilo thead {
+        background: #000000;
+        color: white;
+    }
+
+    .tabla-estilo th,
+    .tabla-estilo td {
+        padding: 12px 16px;
+        text-align: left;
+    }
+
+    .tabla-estilo tbody tr {
+        border-bottom: 1px solid #ddd;
+        transition: background 0.2s ease;
+    }
+
+   
+
+    /* Botones base */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 14px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        color: white;
+    }
+
+    /* Estilos específicos */
+    .btn-agregar { background: #27ae60; }
+    .btn-agregar:hover { background: #2ecc71; }
+
+    .btn-editar { background: #2980b9; }
+    .btn-editar:hover { background: #3498db; }
+
+    .btn-detalles { background: #8e44ad; }
+    .btn-detalles:hover { background: #9b59b6; }
+
+    .btn-eliminar { background: #c0392b; }
+    .btn-eliminar:hover { background: #e74c3c; }
+
+    /* Acciones */
+    .col-acciones {
+        display: flex;
+        gap: 8px;
+    }
+</style>

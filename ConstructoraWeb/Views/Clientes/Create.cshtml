@@ -1,0 +1,158 @@
+﻿@model ConstructoraWeb.Models.Cliente
+
+@{
+    ViewData["Title"] = "Crear Cliente";
+}
+
+<h1>Crear Cliente</h1>
+
+<h4>Detalles del Cliente</h4>
+<hr />
+
+<div class="fila">
+    <div class="columna">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="error"></div>
+
+            <div class="grupo-formulario">
+                <label asp-for="NombreCliente" class="etiqueta"></label>
+                <input asp-for="NombreCliente" class="entrada" />
+                <span asp-validation-for="NombreCliente" class="error"></span>
+            </div>
+
+            <div class="grupo-formulario">
+                <label asp-for="Telefono" class="etiqueta"></label>
+                <input asp-for="Telefono" class="entrada" />
+                <span asp-validation-for="Telefono" class="error"></span>
+            </div>
+
+            <div class="grupo-formulario">
+                <label asp-for="Email" class="etiqueta"></label>
+                <input asp-for="Email" class="entrada" />
+                <span asp-validation-for="Email" class="error"></span>
+            </div>
+
+            <div class="grupo-formulario">
+                <label asp-for="Direccion" class="etiqueta"></label>
+                <input asp-for="Direccion" class="entrada" />
+                <span asp-validation-for="Direccion" class="error"></span>
+            </div>
+
+            <div class="grupo-formulario">
+                <input type="submit" value="Crear" class="boton-primario" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index" class="enlace">Volver a la Lista</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f5f6fa;
+        color: #2c3e50;
+    }
+
+    h1, h4 {
+        margin-bottom: 10px;
+        position: relative;
+        top: -300px;
+    }
+
+    h1 {
+        font-size: 28px;
+        color: #2c3e50;
+    }
+
+    h4 {
+        font-size: 20px;
+        color: #34495e;
+    }
+
+    hr {
+        border: none;
+        border-top: 1px solid #ddd;
+        margin: 20px 0;
+    }
+
+    .fila {
+        display: flex;
+        justify-content: center;
+        margin-top: 20px;
+        position: relative;
+        top: -400px;
+    }
+
+    .columna {
+        background: #fff;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        width: 100%;
+        max-width: 500px;
+    }
+
+    .grupo-formulario {
+        margin-bottom: 15px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .etiqueta {
+        margin-bottom: 6px;
+        font-weight: 600;
+        color: #34495e;
+    }
+
+    .entrada {
+        padding: 8px 12px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+        transition: all 0.2s ease;
+    }
+
+    .entrada:focus {
+        border-color: #2980b9;
+        box-shadow: 0 0 5px rgba(41, 128, 185, 0.3);
+        outline: none;
+    }
+
+    .error {
+        font-size: 12px;
+        color: #c0392b;
+        margin-top: 4px;
+    }
+
+    .boton-primario {
+        background-color: #ffd000;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: background 0.2s ease;
+    }
+
+    .boton-primario:hover {
+        background-color: #3498db;
+    }
+
+    .enlace {
+        text-decoration: none;
+        color: #2980b9;
+        font-weight: 500;
+    }
+
+    .enlace:hover {
+        color: #3498db;
+    }
+</style>

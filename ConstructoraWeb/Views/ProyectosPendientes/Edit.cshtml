@@ -1,0 +1,174 @@
+﻿@model ConstructoraWeb.Models.ProyectosPendiente
+
+@{
+    ViewData["Title"] = "Editar Proyecto Pendiente";
+}
+<div class="todo">
+<h1>Editar Proyecto Pendiente</h1>
+
+<h4>Detalles del Proyecto</h4>
+<hr />
+
+<div class="contenedor-formulario">
+    <form asp-action="Edit" class="formulario-editar">
+        <input type="hidden" asp-for="ProyectoId" />
+
+        <div class="grupo-campo">
+            <label asp-for="NombreProyecto" class="etiqueta"></label>
+            <input asp-for="NombreProyecto" class="entrada-texto" />
+            <span asp-validation-for="NombreProyecto" class="error-validacion"></span>
+        </div>
+
+        <div class="grupo-campo">
+            <label asp-for="Descripcion" class="etiqueta"></label>
+            <input asp-for="Descripcion" class="entrada-texto" />
+            <span asp-validation-for="Descripcion" class="error-validacion"></span>
+        </div>
+
+        <div class="grupo-campo">
+            <label asp-for="FechaInicio" class="etiqueta"></label>
+            <input asp-for="FechaInicio" class="entrada-texto" />
+            <span asp-validation-for="FechaInicio" class="error-validacion"></span>
+        </div>
+
+        <div class="grupo-campo">
+            <label asp-for="FechaFin" class="etiqueta"></label>
+            <input asp-for="FechaFin" class="entrada-texto" />
+            <span asp-validation-for="FechaFin" class="error-validacion"></span>
+        </div>
+
+        <div class="grupo-campo">
+            <label asp-for="Estado" class="etiqueta"></label>
+            <input asp-for="Estado" class="entrada-texto" />
+            <span asp-validation-for="Estado" class="error-validacion"></span>
+        </div>
+
+        <div class="grupo-campo">
+            <label asp-for="CargoResponsable" class="etiqueta"></label>
+            <input asp-for="CargoResponsable" class="entrada-texto" />
+            <span asp-validation-for="CargoResponsable" class="error-validacion"></span>
+        </div>
+
+        <div class="grupo-campo">
+            <label asp-for="Responsable" class="etiqueta"></label>
+            <input asp-for="Responsable" class="entrada-texto" />
+            <span asp-validation-for="Responsable" class="error-validacion"></span>
+        </div>
+
+        <div class="grupo-campo">
+            <input type="submit" value="Guardar" class="boton-guardar" />
+           
+        </div>
+    </form>
+</div>
+</div>
+<style>
+
+    .todo{
+        position: relative;
+        top: -300px;
+    }
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f5f6fa;
+        color: #2c3e50;
+    }
+
+    h1 {
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+
+    h4 {
+        font-size: 20px;
+        color: #34495e;
+        margin-bottom: 15px;
+    }
+
+    hr {
+        border: none;
+        border-top: 1px solid #ddd;
+        margin-bottom: 20px;
+    }
+
+    .contenedor-formulario {
+        background-color: #fff;
+        padding: 25px;
+        border-radius: 12px;
+        max-width: 600px;
+        margin: 20px auto;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .formulario-editar {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .grupo-campo {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .etiqueta {
+        font-weight: 600;
+        margin-bottom: 5px;
+    }
+
+    .entrada-texto {
+        padding: 8px 12px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+    }
+
+    .entrada-texto:focus {
+        outline: none;
+        border-color: #2980b9;
+        box-shadow: 0 0 5px rgba(41,128,185,0.3);
+    }
+
+    .error-validacion {
+        color: #c0392b;
+        font-size: 12px;
+        margin-top: 3px;
+    }
+
+    .boton-guardar, .boton-volver {
+        padding: 8px 18px;
+        border-radius: 6px;
+        font-weight: 500;
+        text-decoration: none;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        color: white;
+    }
+
+    .boton-guardar {
+        background-color: #ffcc00;
+        border: none;
+    }
+    .boton-guardar:hover {
+        background-color: #2ecc71;
+    }
+
+    .boton-volver {
+        background-color: #2980b9;
+    }
+    .boton-volver:hover {
+        background-color: #3498db;
+    }
+
+    .grupo-campo:last-child {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        margin-top: 10px;
+    }
+</style>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

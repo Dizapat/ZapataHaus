@@ -1,0 +1,171 @@
+﻿@model IEnumerable<ConstructoraWeb.Models.ProyectosCompletado>
+
+@{
+    ViewData["Title"] = "Proyectos Completados";
+}
+
+<div class="container">
+    <h1>Proyectos Completados</h1>
+
+    <p>
+        <a asp-action="Create" class="btn btn-add">
+            <i class="fa fa-plus"></i> Crear Nuevo
+        </a>
+    </p>
+
+    <table class="modern-table">
+        <thead>
+            <tr>
+                <th>Proyecto</th>
+                <th>Descripción</th>
+                <th>Inicio</th>
+                <th>Finalización</th>
+                <th>Estado</th>
+                <th>Cargo</th>
+                <th>Responsable</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model) {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.NombreProyecto)</td>
+                <td>@Html.DisplayFor(modelItem => item.Descripcion)</td>
+                <td>@Html.DisplayFor(modelItem => item.FechaInicio)</td>
+                <td>@Html.DisplayFor(modelItem => item.FechaFin)</td>
+                <td>
+                    <span class="estado @(item.Estado == "Completado" ? "completado" : "pendiente")">
+                        @Html.DisplayFor(modelItem => item.Estado)
+                    </span>
+                </td>
+                <td>@Html.DisplayFor(modelItem => item.CargoResponsable)</td>
+                <td>@Html.DisplayFor(modelItem => item.Responsable)</td>
+                <td class="acciones">
+                    <a asp-action="Edit" asp-route-id="@item.ProyectoId" class="btn btn-edit">
+                        <i class="fa fa-pen"></i> Editar
+                    </a>
+                    <a asp-action="Details" asp-route-id="@item.ProyectoId" class="btn btn-details">
+                        <i class="fa fa-eye"></i> Detalles
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@item.ProyectoId" class="btn btn-delete">
+                        <i class="fa fa-trash"></i> Eliminar
+                    </a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f5f6fa;
+    }
+
+    .container {
+        max-width: 1200px;
+        position: relative;
+        top: -200px;
+        margin: 40px auto;
+        padding: 20px;
+      
+    }
+
+    h1 {
+        font-size: 28px;
+        margin-bottom: 20px;
+        color: #2c3e50;
+    }
+
+    .modern-table {
+        width: 100%;
+        border-collapse: collapse;
+        overflow: hidden;
+        border-radius: 10px;
+    }
+
+    .modern-table thead {
+        background: #000000;
+        color: white;
+    }
+
+    .modern-table th, 
+    .modern-table td {
+        padding: 12px 16px;
+        text-align: left;
+    }
+
+    .modern-table tbody tr {
+        border-bottom: 1px solid #ddd;
+        transition: background 0.2s ease;
+    }
+
+   
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 14px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.2s ease;
+    }
+
+    .btn-add {
+        background: #27ae60;
+        color: white;
+    }
+    .btn-add:hover {
+        background: #2ecc71;
+    }
+
+    .btn-edit {
+        background: #2980b9;
+        color: white;
+    }
+    .btn-edit:hover {
+        background: #3498db;
+    }
+
+    .btn-details {
+        background: #8e44ad;
+        color: white;
+    }
+    .btn-details:hover {
+        background: #9b59b6;
+    }
+
+    .btn-delete {
+        background: #c0392b;
+        color: white;
+    }
+    .btn-delete:hover {
+        background: #e74c3c;
+    }
+
+    .estado {
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+    .estado.completado {
+        background: #2ecc71;
+        color: white;
+    }
+
+    .estado.pendiente {
+        background: #f39c12;
+        color: white;
+    }
+
+    .acciones {
+        display: flex;
+        gap: 8px;
+    }
+</style>

@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConstructoraWeb", "ConstructoraWeb\ConstructoraWeb.csproj", "{BBA121B6-8EAF-E75B-760E-B38D4C62C699}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{BBA121B6-8EAF-E75B-760E-B38D4C62C699}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BBA121B6-8EAF-E75B-760E-B38D4C62C699}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BBA121B6-8EAF-E75B-760E-B38D4C62C699}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BBA121B6-8EAF-E75B-760E-B38D4C62C699}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {F5981F04-A431-4CA1-885A-82C2E6EF6A1C}
+	EndGlobalSection
+EndGlobal
